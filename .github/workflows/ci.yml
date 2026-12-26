@@ -169,7 +169,7 @@ jobs:
           python -m pip list --format=freeze
           python - <<'PY'
           import importlib.metadata as md
-          allowed = {"fancy-chat", "pytest", "pip", "setuptools", "wheel",
+          allowed = {"fancy-chat-core", "pytest", "pip", "setuptools", "wheel",
                      "iniconfig", "packaging", "pluggy", "exceptiongroup", "tomli",
                      "colorama", "pygments"}
           installed = {d.metadata["Name"].lower() for d in md.distributions()}

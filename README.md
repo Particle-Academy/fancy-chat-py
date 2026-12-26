@@ -75,10 +75,11 @@ To serve it, `app = ChatApp(chat)` is an ASGI application with every route.
 ## Install
 
 ```bash
-pip install fancy-chat
+pip install fancy-chat-core
 ```
 
-Python 3.11 or newer. No dependencies.
+The import is `fancy_chat`. The package named `fancychat` on PyPI is not ours. Python 3.11 or
+newer. No dependencies.
 
 ## What your app provides
 

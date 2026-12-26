@@ -8,8 +8,8 @@ import fancy_chat
 
 
 def test_the_version_is_the_installed_one() -> None:
-    assert fancy_chat.__version__ == version("fancy-chat")
+    assert fancy_chat.__version__ == version("fancy-chat-core")
 
 
 def test_nothing_is_needed_to_run_it() -> None:
-    assert (requires("fancy-chat") or []) == []
+    assert (requires("fancy-chat-core") or []) == []

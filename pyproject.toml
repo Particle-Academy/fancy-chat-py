@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-# The repository is `fancy-chat-py`; the distribution drops the suffix, like
-# every other Python package in the kit (publishing.md).
-name = "fancy-chat"
+# The repository is `fancy-chat-py` and the import is `fancy_chat`. PyPI refuses
+# `fancy-chat` as too similar to an unrelated `fancychat`, hence `-core`.
+name = "fancy-chat-core"
 version = "0.1.0"
 description = "An agent chat server: durable threads, streamed turns with resume, and approvals only a person can give, denied by default. The chat-v1 wire of the PHP package. Standard library only."
 readme = "README.md"

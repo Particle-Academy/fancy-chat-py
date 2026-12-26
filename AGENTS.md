@@ -7,10 +7,11 @@ is, is in [README.md](./README.md). Notes for working ON this repo's code are in
 ## Install
 
 ```bash
-pip install fancy-chat
+pip install fancy-chat-core
 ```
 
-- Python `>=3.11`. Zero runtime dependencies. Import name: `fancy_chat`.
+- Python `>=3.11`. Zero runtime dependencies. Import name: `fancy_chat`. PyPI's `fancychat` is an
+  unrelated package; never install it for this one.
 - The twins are `particle-academy/fancy-chat-php` (Composer, for Laravel) and
   `@particle-academy/fancy-chat-js` (npm, the contract without a server). The interface is
   `@particle-academy/fancy-chat-ui`: point its `createHttpTransport` at the prefix below.

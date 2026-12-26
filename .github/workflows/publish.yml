@@ -250,7 +250,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/fancy-chat
+      url: https://pypi.org/p/fancy-chat-core
     permissions:
       id-token: write        # mandatory for Trusted Publishing
     steps:
