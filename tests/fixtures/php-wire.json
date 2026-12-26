@@ -1,0 +1,4661 @@
+[
+ [
+  "GET",
+  "/threads/t_1/capabilities",
+  200,
+  {
+   "capabilities": {
+    "approvals": true,
+    "cancel": true,
+    "steering": false
+   }
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_1/messages",
+  201,
+  {
+   "delivery": "sent",
+   "messageId": "m_1",
+   "seq": 1
+  }
+ ],
+ [
+  "STATE",
+  "t_1",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_1",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_1",
+     "stagedWrite": "e2e-send",
+     "state": "pending",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_1"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 16,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_1",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_1",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_1",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_1",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_1",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_1",
+     "text": "Find the list.",
+     "thinkingId": "r_u_1"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_1",
+     "startedAt": null,
+     "toolCallId": "tc_u_1",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_1",
+     "outcome": null,
+     "reason": null,
+     "state": "awaiting-human",
+     "turnId": "u_1"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/approvals/ap_u_1/decision",
+  422,
+  {
+   "error": "approval.option"
+  }
+ ],
+ [
+  "POST",
+  "/approvals/ap_u_1/decision",
+  401,
+  {
+   "error": "chat.actor"
+  }
+ ],
+ [
+  "POST",
+  "/approvals/ap_u_1/decision",
+  200,
+  {
+   "approval": {
+    "approvalId": "ap_u_1",
+    "decidedBy": {
+     "id": "u_1",
+     "kind": "human"
+    },
+    "decision": "approve",
+    "error": null,
+    "note": "fine",
+    "optionId": "yes",
+    "options": [
+     {
+      "id": "yes",
+      "kind": "allow-once",
+      "label": "Send"
+     },
+     {
+      "id": "no",
+      "kind": "reject-once",
+      "label": "Cancel"
+     }
+    ],
+    "preview": [
+     {
+      "format": "plain",
+      "id": "pv",
+      "kind": "text",
+      "text": "Send to the team"
+     }
+    ],
+    "proposal": {
+     "to": "the team"
+    },
+    "runId": "r_u_1",
+    "stagedWrite": "e2e-send",
+    "state": "applied",
+    "summary": "To the team",
+    "title": "Send the email?",
+    "turnId": "u_1"
+   },
+   "seq": "SEQ"
+  }
+ ],
+ [
+  "STATE",
+  "t_1",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_1",
+     "decidedBy": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "decision": "approve",
+     "error": null,
+     "note": "fine",
+     "optionId": "yes",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_1",
+     "stagedWrite": "e2e-send",
+     "state": "applied",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_1"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 22,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "done_u_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p",
+       "kind": "text",
+       "text": "Sent."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_1",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_1",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_1",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_1",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_1",
+     "kind": "approval"
+    },
+    {
+     "id": "ud_1",
+     "kind": "undo"
+    },
+    {
+     "id": "done_u_1",
+     "kind": "message"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_1",
+     "text": "Find the list.",
+     "thinkingId": "r_u_1"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_1",
+     "startedAt": null,
+     "toolCallId": "tc_u_1",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_1",
+     "outcome": "completed",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_1"
+    }
+   ],
+   "undos": [
+    {
+     "actionId": "ud_1",
+     "deadline": "TIME",
+     "label": "Email sent",
+     "state": "open"
+    }
+   ]
+  }
+ ],
+ [
+  "POST",
+  "/approvals/ap_u_1/decision",
+  409,
+  {
+   "error": "approval.state"
+  }
+ ],
+ [
+  "POST",
+  "/undo/ud_1/revert",
+  200,
+  {
+   "seq": 23,
+   "undo": {
+    "actionId": "ud_1",
+    "deadline": "TIME",
+    "label": "Email sent",
+    "state": "reverted"
+   }
+  }
+ ],
+ [
+  "POST",
+  "/undo/ud_1/revert",
+  409,
+  {
+   "error": "undo.state"
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_1/events/poll?after=0&wait=0",
+  200,
+  {
+   "events": [
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "delivery": "sent",
+       "id": "m_1",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p1",
+         "kind": "text",
+         "text": "Go"
+        }
+       ],
+       "role": "user"
+      }
+     },
+     "seq": 1,
+     "threadId": "t_1",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "m_1",
+      "turnId": "u_1"
+     },
+     "seq": 2,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "turn.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "start",
+      "turnId": "u_1"
+     },
+     "seq": 3,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "deliver",
+      "messageId": "m_1"
+     },
+     "seq": 4,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "delivery.changed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_1",
+     "seq": 5,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "thinking.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "text": "Find the list."
+     },
+     "runId": "r_u_1",
+     "seq": 6,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "thinking.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_1",
+     "seq": 7,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "thinking.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "args": {
+       "q": "team"
+      },
+      "name": "search",
+      "toolCallId": "tc_u_1"
+     },
+     "runId": "r_u_1",
+     "seq": 8,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "tool.called",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "durationMs": 7,
+      "outcome": "ok",
+      "toolCallId": "tc_u_1"
+     },
+     "runId": "r_u_1",
+     "seq": 9,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "tool.result",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "id": "a_u_1",
+       "parts": [],
+       "role": "assistant"
+      }
+     },
+     "runId": "r_u_1",
+     "seq": 10,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_1",
+      "part": {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready "
+      }
+     },
+     "runId": "r_u_1",
+     "seq": 11,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "part.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_1",
+      "partId": "p",
+      "text": "to **send**"
+     },
+     "runId": "r_u_1",
+     "seq": 12,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_1",
+      "partId": "p",
+      "text": "."
+     },
+     "runId": "r_u_1",
+     "seq": 13,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_1",
+      "partId": "p"
+     },
+     "runId": "r_u_1",
+     "seq": 14,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "part.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "approval": {
+       "approvalId": "ap_u_1",
+       "options": [
+        {
+         "id": "yes",
+         "kind": "allow-once",
+         "label": "Send"
+        },
+        {
+         "id": "no",
+         "kind": "reject-once",
+         "label": "Cancel"
+        }
+       ],
+       "preview": [
+        {
+         "format": "plain",
+         "id": "pv",
+         "kind": "text",
+         "text": "Send to the team"
+        }
+       ],
+       "proposal": {
+        "to": "the team"
+       },
+       "runId": "r_u_1",
+       "stagedWrite": "e2e-send",
+       "state": "pending",
+       "summary": "To the team",
+       "title": "Send the email?",
+       "turnId": "u_1"
+      }
+     },
+     "runId": "r_u_1",
+     "seq": 15,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "approval.requested",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "park",
+      "turnId": "u_1"
+     },
+     "seq": 16,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "approvalId": "ap_u_1",
+      "decidedBy": {
+       "id": "u_1",
+       "kind": "human"
+      },
+      "decision": "approve",
+      "note": "fine",
+      "optionId": "yes"
+     },
+     "seq": 17,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "approval.decided",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "actionId": "ud_1",
+      "deadline": "TIME",
+      "label": "Email sent"
+     },
+     "seq": 18,
+     "threadId": "t_1",
+     "type": "undo.opened",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "approvalId": "ap_u_1",
+      "ok": true
+     },
+     "seq": 19,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "approval.applied",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "resume",
+      "turnId": "u_1"
+     },
+     "seq": 20,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "id": "done_u_1",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p",
+         "kind": "text",
+         "text": "Sent."
+        }
+       ],
+       "role": "assistant"
+      }
+     },
+     "runId": "r_u_1",
+     "seq": 21,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "finish",
+      "turnId": "u_1"
+     },
+     "seq": 22,
+     "threadId": "t_1",
+     "turnId": "u_1",
+     "type": "turn.settled",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "actionId": "ud_1",
+      "revertedBy": {
+       "id": "u_1",
+       "kind": "human"
+      }
+     },
+     "seq": 23,
+     "threadId": "t_1",
+     "type": "undo.reverted",
+     "v": 1
+    }
+   ],
+   "next": 23
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_1/events/poll?after=99&wait=0",
+  200,
+  {
+   "events": [],
+   "next": 99
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_1/snapshot?at=3",
+  200,
+  {
+   "capabilities": {
+    "approvals": true,
+    "cancel": true,
+    "steering": false
+   },
+   "seq": 3,
+   "snapshot": {
+    "approvals": [],
+    "branches": [],
+    "illegal": 0,
+    "lastSeq": 3,
+    "messages": [
+     {
+      "author": {
+       "id": "u_1",
+       "kind": "human"
+      },
+      "delivery": "sent",
+      "id": "m_1",
+      "open": [],
+      "parts": [
+       {
+        "format": "plain",
+        "id": "p1",
+        "kind": "text",
+        "text": "Go"
+       }
+      ],
+      "retracted": false,
+      "role": "user",
+      "superseded": false,
+      "supersedes": null,
+      "turnId": "u_1"
+     }
+    ],
+    "order": [
+     {
+      "id": "m_1",
+      "kind": "message"
+     }
+    ],
+    "plans": [],
+    "questions": [],
+    "suggestions": null,
+    "thinking": [],
+    "tools": [],
+    "turns": [
+     {
+      "messageId": "m_1",
+      "outcome": null,
+      "reason": null,
+      "state": "running",
+      "turnId": "u_1"
+     }
+    ],
+    "undos": []
+   }
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_1/snapshot?at=999",
+  422,
+  {
+   "error": "snapshot.at"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_1/cancel",
+  200,
+  {
+   "outcome": "not-running"
+  }
+ ],
+ [
+  "STATE",
+  "t_1",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_1",
+     "decidedBy": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "decision": "approve",
+     "error": null,
+     "note": "fine",
+     "optionId": "yes",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_1",
+     "stagedWrite": "e2e-send",
+     "state": "applied",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_1"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 23,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "done_u_1",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p",
+       "kind": "text",
+       "text": "Sent."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_1"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_1",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_1",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_1",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_1",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_1",
+     "kind": "approval"
+    },
+    {
+     "id": "ud_1",
+     "kind": "undo"
+    },
+    {
+     "id": "done_u_1",
+     "kind": "message"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_1",
+     "text": "Find the list.",
+     "thinkingId": "r_u_1"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_1",
+     "startedAt": null,
+     "toolCallId": "tc_u_1",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_1",
+     "outcome": "completed",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_1"
+    }
+   ],
+   "undos": [
+    {
+     "actionId": "ud_1",
+     "deadline": "TIME",
+     "label": "Email sent",
+     "state": "reverted"
+    }
+   ]
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_1/turns/u_1/retry",
+  409,
+  {
+   "error": "turn.state"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_2/messages",
+  201,
+  {
+   "delivery": "sent",
+   "messageId": "m_2",
+   "seq": 1
+  }
+ ],
+ [
+  "STATE",
+  "t_2",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_2",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_2",
+     "stagedWrite": "e2e-send",
+     "state": "pending",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_2"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 16,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_2",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_2",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_2",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_2",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_2",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_2",
+     "text": "Find the list.",
+     "thinkingId": "r_u_2"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_2",
+     "startedAt": null,
+     "toolCallId": "tc_u_2",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_2",
+     "outcome": null,
+     "reason": null,
+     "state": "awaiting-human",
+     "turnId": "u_2"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/approvals/ap_u_2/decision",
+  200,
+  {
+   "approval": {
+    "approvalId": "ap_u_2",
+    "decidedBy": {
+     "id": "u_1",
+     "kind": "human"
+    },
+    "decision": "reject",
+    "note": null,
+    "optionId": "no",
+    "options": [
+     {
+      "id": "yes",
+      "kind": "allow-once",
+      "label": "Send"
+     },
+     {
+      "id": "no",
+      "kind": "reject-once",
+      "label": "Cancel"
+     }
+    ],
+    "preview": [
+     {
+      "format": "plain",
+      "id": "pv",
+      "kind": "text",
+      "text": "Send to the team"
+     }
+    ],
+    "proposal": {
+     "to": "the team"
+    },
+    "runId": "r_u_2",
+    "stagedWrite": "e2e-send",
+    "state": "rejected",
+    "summary": "To the team",
+    "title": "Send the email?",
+    "turnId": "u_2"
+   },
+   "seq": "SEQ"
+  }
+ ],
+ [
+  "STATE",
+  "t_2",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_2",
+     "decidedBy": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "decision": "reject",
+     "note": null,
+     "optionId": "no",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_2",
+     "stagedWrite": "e2e-send",
+     "state": "rejected",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_2"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 20,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "done_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p",
+       "kind": "text",
+       "text": "Not sent."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_2",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_2",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_2",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_2",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_2",
+     "kind": "approval"
+    },
+    {
+     "id": "done_u_2",
+     "kind": "message"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_2",
+     "text": "Find the list.",
+     "thinkingId": "r_u_2"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_2",
+     "startedAt": null,
+     "toolCallId": "tc_u_2",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_2",
+     "outcome": "completed",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_2"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_2/messages",
+  201,
+  {
+   "delivery": "sent",
+   "messageId": "m_3",
+   "seq": 21
+  }
+ ],
+ [
+  "STATE",
+  "t_2",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_2",
+     "decidedBy": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "decision": "reject",
+     "note": null,
+     "optionId": "no",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_2",
+     "stagedWrite": "e2e-send",
+     "state": "rejected",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_2"
+    },
+    {
+     "approvalId": "ap_u_3",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_3",
+     "stagedWrite": "e2e-send",
+     "state": "pending",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_3"
+    }
+   ],
+   "branches": [
+    {
+     "byId": "m_3",
+     "rowIds": [
+      "r_u_2",
+      "tc_u_2",
+      "a_u_2",
+      "ap_u_2",
+      "done_u_2"
+     ],
+     "supersededId": "m_2"
+    }
+   ],
+   "illegal": 0,
+   "lastSeq": 36,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": true,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "done_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p",
+       "kind": "text",
+       "text": "Not sent."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_3",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Again"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": "m_2",
+     "turnId": "u_3"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_3",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_3"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_2",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_2",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_2",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_2",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_2",
+     "kind": "approval"
+    },
+    {
+     "id": "done_u_2",
+     "kind": "message"
+    },
+    {
+     "id": "m_3",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_3",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_3",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_3",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_3",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_2",
+     "text": "Find the list.",
+     "thinkingId": "r_u_2"
+    },
+    {
+     "live": false,
+     "runId": "r_u_3",
+     "text": "Find the list.",
+     "thinkingId": "r_u_3"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_2",
+     "startedAt": null,
+     "toolCallId": "tc_u_2",
+     "truncated": false
+    },
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_3",
+     "startedAt": null,
+     "toolCallId": "tc_u_3",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_2",
+     "outcome": "completed",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_2"
+    },
+    {
+     "messageId": "m_3",
+     "outcome": null,
+     "reason": null,
+     "state": "awaiting-human",
+     "turnId": "u_3"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_2/messages",
+  201,
+  {
+   "delivery": "queued",
+   "messageId": "m_4",
+   "seq": 37
+  }
+ ],
+ [
+  "DELETE",
+  "/threads/t_2/queue/m_4",
+  403,
+  {
+   "error": "message.author"
+  }
+ ],
+ [
+  "DELETE",
+  "/threads/t_2/queue/m_4",
+  200,
+  {
+   "delivery": "unsent",
+   "messageId": "m_4",
+   "seq": 39
+  }
+ ],
+ [
+  "DELETE",
+  "/threads/t_2/queue/m_4",
+  409,
+  {
+   "error": "delivery.illegal"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_2/cancel",
+  200,
+  {
+   "outcome": "ok"
+  }
+ ],
+ [
+  "STATE",
+  "t_2",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_2",
+     "decidedBy": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "decision": "reject",
+     "note": null,
+     "optionId": "no",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_2",
+     "stagedWrite": "e2e-send",
+     "state": "rejected",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_2"
+    },
+    {
+     "approvalId": "ap_u_3",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_3",
+     "stagedWrite": "e2e-send",
+     "state": "withdrawn",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_3"
+    }
+   ],
+   "branches": [
+    {
+     "byId": "m_3",
+     "rowIds": [
+      "r_u_2",
+      "tc_u_2",
+      "a_u_2",
+      "ap_u_2",
+      "done_u_2"
+     ],
+     "supersededId": "m_2"
+    }
+   ],
+   "illegal": 0,
+   "lastSeq": 42,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": true,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "done_u_2",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p",
+       "kind": "text",
+       "text": "Not sent."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_2"
+    },
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_3",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Again"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": "m_2",
+     "turnId": "u_3"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_3",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_3"
+    },
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "unsent",
+     "id": "m_4",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Wait"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": null
+    }
+   ],
+   "order": [
+    {
+     "id": "m_2",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_2",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_2",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_2",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_2",
+     "kind": "approval"
+    },
+    {
+     "id": "done_u_2",
+     "kind": "message"
+    },
+    {
+     "id": "m_3",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_3",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_3",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_3",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_3",
+     "kind": "approval"
+    },
+    {
+     "id": "m_4",
+     "kind": "message"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_2",
+     "text": "Find the list.",
+     "thinkingId": "r_u_2"
+    },
+    {
+     "live": false,
+     "runId": "r_u_3",
+     "text": "Find the list.",
+     "thinkingId": "r_u_3"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_2",
+     "startedAt": null,
+     "toolCallId": "tc_u_2",
+     "truncated": false
+    },
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_3",
+     "startedAt": null,
+     "toolCallId": "tc_u_3",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_2",
+     "outcome": "completed",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_2"
+    },
+    {
+     "messageId": "m_3",
+     "outcome": "interrupted",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_3"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_2/events/poll?after=0&wait=0",
+  200,
+  {
+   "events": [
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "delivery": "sent",
+       "id": "m_2",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p1",
+         "kind": "text",
+         "text": "Go"
+        }
+       ],
+       "role": "user"
+      }
+     },
+     "seq": 1,
+     "threadId": "t_2",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "m_2",
+      "turnId": "u_2"
+     },
+     "seq": 2,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "turn.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "start",
+      "turnId": "u_2"
+     },
+     "seq": 3,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "deliver",
+      "messageId": "m_2"
+     },
+     "seq": 4,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "delivery.changed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_2",
+     "seq": 5,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "thinking.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "text": "Find the list."
+     },
+     "runId": "r_u_2",
+     "seq": 6,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "thinking.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_2",
+     "seq": 7,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "thinking.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "args": {
+       "q": "team"
+      },
+      "name": "search",
+      "toolCallId": "tc_u_2"
+     },
+     "runId": "r_u_2",
+     "seq": 8,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "tool.called",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "durationMs": 7,
+      "outcome": "ok",
+      "toolCallId": "tc_u_2"
+     },
+     "runId": "r_u_2",
+     "seq": 9,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "tool.result",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "id": "a_u_2",
+       "parts": [],
+       "role": "assistant"
+      }
+     },
+     "runId": "r_u_2",
+     "seq": 10,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_2",
+      "part": {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready "
+      }
+     },
+     "runId": "r_u_2",
+     "seq": 11,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "part.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_2",
+      "partId": "p",
+      "text": "to **send**"
+     },
+     "runId": "r_u_2",
+     "seq": 12,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_2",
+      "partId": "p",
+      "text": "."
+     },
+     "runId": "r_u_2",
+     "seq": 13,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_2",
+      "partId": "p"
+     },
+     "runId": "r_u_2",
+     "seq": 14,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "part.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "approval": {
+       "approvalId": "ap_u_2",
+       "options": [
+        {
+         "id": "yes",
+         "kind": "allow-once",
+         "label": "Send"
+        },
+        {
+         "id": "no",
+         "kind": "reject-once",
+         "label": "Cancel"
+        }
+       ],
+       "preview": [
+        {
+         "format": "plain",
+         "id": "pv",
+         "kind": "text",
+         "text": "Send to the team"
+        }
+       ],
+       "proposal": {
+        "to": "the team"
+       },
+       "runId": "r_u_2",
+       "stagedWrite": "e2e-send",
+       "state": "pending",
+       "summary": "To the team",
+       "title": "Send the email?",
+       "turnId": "u_2"
+      }
+     },
+     "runId": "r_u_2",
+     "seq": 15,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "approval.requested",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "park",
+      "turnId": "u_2"
+     },
+     "seq": 16,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "approvalId": "ap_u_2",
+      "decidedBy": {
+       "id": "u_1",
+       "kind": "human"
+      },
+      "decision": "reject",
+      "note": null,
+      "optionId": "no"
+     },
+     "seq": 17,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "approval.decided",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "resume",
+      "turnId": "u_2"
+     },
+     "seq": 18,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "id": "done_u_2",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p",
+         "kind": "text",
+         "text": "Not sent."
+        }
+       ],
+       "role": "assistant"
+      }
+     },
+     "runId": "r_u_2",
+     "seq": 19,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "finish",
+      "turnId": "u_2"
+     },
+     "seq": 20,
+     "threadId": "t_2",
+     "turnId": "u_2",
+     "type": "turn.settled",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "delivery": "sent",
+       "id": "m_3",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p1",
+         "kind": "text",
+         "text": "Again"
+        }
+       ],
+       "role": "user",
+       "supersedes": "m_2"
+      }
+     },
+     "seq": 21,
+     "threadId": "t_2",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "m_3",
+      "turnId": "u_3"
+     },
+     "seq": 22,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "turn.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "start",
+      "turnId": "u_3"
+     },
+     "seq": 23,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "deliver",
+      "messageId": "m_3"
+     },
+     "seq": 24,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "delivery.changed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_3",
+     "seq": 25,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "thinking.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "text": "Find the list."
+     },
+     "runId": "r_u_3",
+     "seq": 26,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "thinking.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_3",
+     "seq": 27,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "thinking.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "args": {
+       "q": "team"
+      },
+      "name": "search",
+      "toolCallId": "tc_u_3"
+     },
+     "runId": "r_u_3",
+     "seq": 28,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "tool.called",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "durationMs": 7,
+      "outcome": "ok",
+      "toolCallId": "tc_u_3"
+     },
+     "runId": "r_u_3",
+     "seq": 29,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "tool.result",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "id": "a_u_3",
+       "parts": [],
+       "role": "assistant"
+      }
+     },
+     "runId": "r_u_3",
+     "seq": 30,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_3",
+      "part": {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready "
+      }
+     },
+     "runId": "r_u_3",
+     "seq": 31,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "part.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_3",
+      "partId": "p",
+      "text": "to **send**"
+     },
+     "runId": "r_u_3",
+     "seq": 32,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_3",
+      "partId": "p",
+      "text": "."
+     },
+     "runId": "r_u_3",
+     "seq": 33,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_3",
+      "partId": "p"
+     },
+     "runId": "r_u_3",
+     "seq": 34,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "part.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "approval": {
+       "approvalId": "ap_u_3",
+       "options": [
+        {
+         "id": "yes",
+         "kind": "allow-once",
+         "label": "Send"
+        },
+        {
+         "id": "no",
+         "kind": "reject-once",
+         "label": "Cancel"
+        }
+       ],
+       "preview": [
+        {
+         "format": "plain",
+         "id": "pv",
+         "kind": "text",
+         "text": "Send to the team"
+        }
+       ],
+       "proposal": {
+        "to": "the team"
+       },
+       "runId": "r_u_3",
+       "stagedWrite": "e2e-send",
+       "state": "pending",
+       "summary": "To the team",
+       "title": "Send the email?",
+       "turnId": "u_3"
+      }
+     },
+     "runId": "r_u_3",
+     "seq": 35,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "approval.requested",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "park",
+      "turnId": "u_3"
+     },
+     "seq": 36,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "delivery": "sent",
+       "id": "m_4",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p1",
+         "kind": "text",
+         "text": "Wait"
+        }
+       ],
+       "role": "user"
+      }
+     },
+     "seq": 37,
+     "threadId": "t_2",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "queue",
+      "messageId": "m_4"
+     },
+     "seq": 38,
+     "threadId": "t_2",
+     "type": "delivery.changed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "unsend",
+      "messageId": "m_4"
+     },
+     "seq": 39,
+     "threadId": "t_2",
+     "type": "delivery.changed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "cancel",
+      "turnId": "u_3"
+     },
+     "seq": 40,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "approvalId": "ap_u_3"
+     },
+     "seq": 41,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "approval.withdrawn",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "interrupted",
+      "turnId": "u_3"
+     },
+     "seq": 42,
+     "threadId": "t_2",
+     "turnId": "u_3",
+     "type": "turn.settled",
+     "v": 1
+    }
+   ],
+   "next": 42
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_3/messages",
+  201,
+  {
+   "delivery": "sent",
+   "messageId": "m_5",
+   "seq": 1
+  }
+ ],
+ [
+  "STATE",
+  "t_3",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_4",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_4",
+     "stagedWrite": "e2e-send",
+     "state": "pending",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_4"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 16,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_5",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_4"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_4",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_4"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_5",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_4",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_4",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_4",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_4",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_4",
+     "text": "Find the list.",
+     "thinkingId": "r_u_4"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_4",
+     "startedAt": null,
+     "toolCallId": "tc_u_4",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_5",
+     "outcome": null,
+     "reason": null,
+     "state": "awaiting-human",
+     "turnId": "u_4"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_3/messages",
+  201,
+  {
+   "delivery": "decided",
+   "messageId": "m_6",
+   "seq": 17,
+   "typedDecision": {
+    "approvalId": "ap_u_4",
+    "decision": "approve",
+    "optionId": "yes",
+    "state": "applied"
+   }
+  }
+ ],
+ [
+  "STATE",
+  "t_3",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_4",
+     "decidedBy": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "decision": "approve",
+     "error": null,
+     "note": null,
+     "optionId": "yes",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_4",
+     "stagedWrite": "e2e-send",
+     "state": "applied",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_4"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 25,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_5",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_4"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_4",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_4"
+    },
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "decided",
+     "id": "m_6",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Approve."
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": null
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "done_u_4",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p",
+       "kind": "text",
+       "text": "Sent."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_4"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_5",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_4",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_4",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_4",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_4",
+     "kind": "approval"
+    },
+    {
+     "id": "m_6",
+     "kind": "message"
+    },
+    {
+     "id": "ud_2",
+     "kind": "undo"
+    },
+    {
+     "id": "done_u_4",
+     "kind": "message"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_4",
+     "text": "Find the list.",
+     "thinkingId": "r_u_4"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_4",
+     "startedAt": null,
+     "toolCallId": "tc_u_4",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_5",
+     "outcome": "completed",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_4"
+    }
+   ],
+   "undos": [
+    {
+     "actionId": "ud_2",
+     "deadline": "TIME",
+     "label": "Email sent",
+     "state": "open"
+    }
+   ]
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_5/messages",
+  201,
+  {
+   "delivery": "sent",
+   "messageId": "m_7",
+   "seq": 1
+  }
+ ],
+ [
+  "STATE",
+  "t_5",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_5",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_5",
+     "stagedWrite": "e2e-send",
+     "state": "pending",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_5"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 16,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_7",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_5"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_5",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_5"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_7",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_5",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_5",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_5",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_5",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_5",
+     "text": "Find the list.",
+     "thinkingId": "r_u_5"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_5",
+     "startedAt": null,
+     "toolCallId": "tc_u_5",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_7",
+     "outcome": null,
+     "reason": null,
+     "state": "awaiting-human",
+     "turnId": "u_5"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_5/cancel",
+  200,
+  {
+   "outcome": "ok"
+  }
+ ],
+ [
+  "STATE",
+  "t_5",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_5",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_5",
+     "stagedWrite": "e2e-send",
+     "state": "withdrawn",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_5"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 19,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_7",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_5"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_5",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_5"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_7",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_5",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_5",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_5",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_5",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_5",
+     "text": "Find the list.",
+     "thinkingId": "r_u_5"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_5",
+     "startedAt": null,
+     "toolCallId": "tc_u_5",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_7",
+     "outcome": "interrupted",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_5"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/approvals/ap_u_5/decision",
+  409,
+  {
+   "error": "approval.state"
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_5/events/poll?after=0&wait=0",
+  200,
+  {
+   "events": [
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "delivery": "sent",
+       "id": "m_7",
+       "parts": [
+        {
+         "format": "plain",
+         "id": "p1",
+         "kind": "text",
+         "text": "Go"
+        }
+       ],
+       "role": "user"
+      }
+     },
+     "seq": 1,
+     "threadId": "t_5",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "m_7",
+      "turnId": "u_5"
+     },
+     "seq": 2,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "turn.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "start",
+      "turnId": "u_5"
+     },
+     "seq": 3,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "deliver",
+      "messageId": "m_7"
+     },
+     "seq": 4,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "delivery.changed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_5",
+     "seq": 5,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "thinking.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "text": "Find the list."
+     },
+     "runId": "r_u_5",
+     "seq": 6,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "thinking.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {},
+     "runId": "r_u_5",
+     "seq": 7,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "thinking.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "args": {
+       "q": "team"
+      },
+      "name": "search",
+      "toolCallId": "tc_u_5"
+     },
+     "runId": "r_u_5",
+     "seq": 8,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "tool.called",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "durationMs": 7,
+      "outcome": "ok",
+      "toolCallId": "tc_u_5"
+     },
+     "runId": "r_u_5",
+     "seq": 9,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "tool.result",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "message": {
+       "id": "a_u_5",
+       "parts": [],
+       "role": "assistant"
+      }
+     },
+     "runId": "r_u_5",
+     "seq": 10,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "message.created",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_5",
+      "part": {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready "
+      }
+     },
+     "runId": "r_u_5",
+     "seq": 11,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "part.started",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_5",
+      "partId": "p",
+      "text": "to **send**"
+     },
+     "runId": "r_u_5",
+     "seq": 12,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_5",
+      "partId": "p",
+      "text": "."
+     },
+     "runId": "r_u_5",
+     "seq": 13,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "part.delta",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "messageId": "a_u_5",
+      "partId": "p"
+     },
+     "runId": "r_u_5",
+     "seq": 14,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "part.completed",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "approval": {
+       "approvalId": "ap_u_5",
+       "options": [
+        {
+         "id": "yes",
+         "kind": "allow-once",
+         "label": "Send"
+        },
+        {
+         "id": "no",
+         "kind": "reject-once",
+         "label": "Cancel"
+        }
+       ],
+       "preview": [
+        {
+         "format": "plain",
+         "id": "pv",
+         "kind": "text",
+         "text": "Send to the team"
+        }
+       ],
+       "proposal": {
+        "to": "the team"
+       },
+       "runId": "r_u_5",
+       "stagedWrite": "e2e-send",
+       "state": "pending",
+       "summary": "To the team",
+       "title": "Send the email?",
+       "turnId": "u_5"
+      }
+     },
+     "runId": "r_u_5",
+     "seq": 15,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "approval.requested",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "park",
+      "turnId": "u_5"
+     },
+     "seq": 16,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "cancel",
+      "turnId": "u_5"
+     },
+     "seq": 17,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "turn.transition",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "approvalId": "ap_u_5"
+     },
+     "seq": 18,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "approval.withdrawn",
+     "v": 1
+    },
+    {
+     "actor": {
+      "id": "fancy-chat",
+      "kind": "system"
+     },
+     "at": "TIME",
+     "data": {
+      "action": "interrupted",
+      "turnId": "u_5"
+     },
+     "seq": 19,
+     "threadId": "t_5",
+     "turnId": "u_5",
+     "type": "turn.settled",
+     "v": 1
+    }
+   ],
+   "next": 19
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_5/messages",
+  201,
+  {
+   "delivery": "sent",
+   "messageId": "m_8",
+   "seq": 20
+  }
+ ],
+ [
+  "STATE",
+  "t_5",
+  {
+   "approvals": [
+    {
+     "approvalId": "ap_u_5",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_5",
+     "stagedWrite": "e2e-send",
+     "state": "withdrawn",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_5"
+    },
+    {
+     "approvalId": "ap_u_6",
+     "options": [
+      {
+       "id": "yes",
+       "kind": "allow-once",
+       "label": "Send"
+      },
+      {
+       "id": "no",
+       "kind": "reject-once",
+       "label": "Cancel"
+      }
+     ],
+     "preview": [
+      {
+       "format": "plain",
+       "id": "pv",
+       "kind": "text",
+       "text": "Send to the team"
+      }
+     ],
+     "proposal": {
+      "to": "the team"
+     },
+     "runId": "r_u_6",
+     "stagedWrite": "e2e-send",
+     "state": "pending",
+     "summary": "To the team",
+     "title": "Send the email?",
+     "turnId": "u_6"
+    }
+   ],
+   "branches": [],
+   "illegal": 0,
+   "lastSeq": 35,
+   "messages": [
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_7",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_5"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_5",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_5"
+    },
+    {
+     "author": {
+      "id": "u_1",
+      "kind": "human"
+     },
+     "delivery": "delivered",
+     "id": "m_8",
+     "open": [],
+     "parts": [
+      {
+       "format": "plain",
+       "id": "p1",
+       "kind": "text",
+       "text": "Go"
+      }
+     ],
+     "retracted": false,
+     "role": "user",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_6"
+    },
+    {
+     "author": {
+      "id": "agent",
+      "kind": "agent"
+     },
+     "delivery": null,
+     "id": "a_u_6",
+     "open": [],
+     "parts": [
+      {
+       "format": "markdown",
+       "id": "p",
+       "kind": "text",
+       "text": "Ready to **send**."
+      }
+     ],
+     "retracted": false,
+     "role": "assistant",
+     "superseded": false,
+     "supersedes": null,
+     "turnId": "u_6"
+    }
+   ],
+   "order": [
+    {
+     "id": "m_7",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_5",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_5",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_5",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_5",
+     "kind": "approval"
+    },
+    {
+     "id": "m_8",
+     "kind": "message"
+    },
+    {
+     "id": "r_u_6",
+     "kind": "thinking"
+    },
+    {
+     "id": "tc_u_6",
+     "kind": "tool"
+    },
+    {
+     "id": "a_u_6",
+     "kind": "message"
+    },
+    {
+     "id": "ap_u_6",
+     "kind": "approval"
+    }
+   ],
+   "plans": [],
+   "questions": [],
+   "suggestions": null,
+   "thinking": [
+    {
+     "live": false,
+     "runId": "r_u_5",
+     "text": "Find the list.",
+     "thinkingId": "r_u_5"
+    },
+    {
+     "live": false,
+     "runId": "r_u_6",
+     "text": "Find the list.",
+     "thinkingId": "r_u_6"
+    }
+   ],
+   "tools": [
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_5",
+     "startedAt": null,
+     "toolCallId": "tc_u_5",
+     "truncated": false
+    },
+    {
+     "args": {
+      "q": "team"
+     },
+     "durationExact": true,
+     "durationMs": 7,
+     "name": "search",
+     "outcome": "ok",
+     "output": null,
+     "outputLanguage": null,
+     "outputRef": null,
+     "progress": null,
+     "runId": "r_u_6",
+     "startedAt": null,
+     "toolCallId": "tc_u_6",
+     "truncated": false
+    }
+   ],
+   "turns": [
+    {
+     "messageId": "m_7",
+     "outcome": "interrupted",
+     "reason": null,
+     "state": "settled",
+     "turnId": "u_5"
+    },
+    {
+     "messageId": "m_8",
+     "outcome": null,
+     "reason": null,
+     "state": "awaiting-human",
+     "turnId": "u_6"
+    }
+   ],
+   "undos": []
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/messages",
+  422,
+  {
+   "error": "message.parts"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/messages",
+  422,
+  {
+   "error": "part.text"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/messages",
+  422,
+  {
+   "error": "part.hitl.origin"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/messages",
+  422,
+  {
+   "error": "message.supersedes"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/cancel",
+  422,
+  {
+   "error": "cancel.mode"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/cancel",
+  200,
+  {
+   "outcome": "no-turn"
+  }
+ ],
+ [
+  "POST",
+  "/threads/bad%20id/messages",
+  422,
+  {
+   "error": "thread.id"
+  }
+ ],
+ [
+  "POST",
+  "/threads/t_4/turns/u_none/retry",
+  404,
+  {
+   "error": "turn.unknown"
+  }
+ ],
+ [
+  "DELETE",
+  "/threads/t_4/queue/m_none",
+  404,
+  {
+   "error": "message.unknown"
+  }
+ ],
+ [
+  "POST",
+  "/approvals/none/decision",
+  404,
+  {
+   "error": "approval.unknown"
+  }
+ ],
+ [
+  "POST",
+  "/questions/none/answer",
+  404,
+  {
+   "error": "question.unknown"
+  }
+ ],
+ [
+  "POST",
+  "/undo/none/revert",
+  404,
+  {
+   "error": "undo.unknown"
+  }
+ ],
+ [
+  "GET",
+  "/threads/t_4/snapshot",
+  200,
+  {
+   "capabilities": {
+    "approvals": true,
+    "cancel": true,
+    "steering": false
+   },
+   "seq": 0,
+   "snapshot": {
+    "approvals": [],
+    "branches": [],
+    "illegal": 0,
+    "lastSeq": 0,
+    "messages": [],
+    "order": [],
+    "plans": [],
+    "questions": [],
+    "suggestions": null,
+    "thinking": [],
+    "tools": [],
+    "turns": [],
+    "undos": []
+   }
+  }
+ ]
+]
