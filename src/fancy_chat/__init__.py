@@ -40,7 +40,7 @@ from .store import MemoryStore, OpenThread, Page, Store, UndoAction
 from .suggestions import check_suggestion_items, is_suggestion_text, sanitize_suggestions
 from .wire import is_timestamp, parse_ms
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "CORE_EVENT_TYPES",

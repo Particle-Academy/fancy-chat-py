@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 # The repository is `fancy-chat-py` and the import is `fancy_chat`. PyPI refuses
 # `fancy-chat` as too similar to an unrelated `fancychat`, hence `-core`.
 name = "fancy-chat-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "An agent chat server: durable threads, streamed turns with resume, and approvals only a person can give, denied by default. The chat-v1 wire of the PHP package. Standard library only."
 readme = "README.md"
 # Matches every other Python package in the kit.
