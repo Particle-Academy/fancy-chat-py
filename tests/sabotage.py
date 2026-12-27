@@ -131,8 +131,8 @@ MORE: list[tuple[str, str, str]] = [
     ("chat.py", 'result.get("ok") is True', 'bool(result.get("ok"))'),
     (
         "chat.py",
-        '"actor": {"kind": "agent", "id": actor["id"]}, "turnId": run.turn_id',
-        '"actor": {"kind": "agent", "id": actor["id"]}, "turnId": raw.get("turnId")',
+        '"actor": event_actor, "turnId": run.turn_id',
+        '"actor": event_actor, "turnId": raw.get("turnId")',
     ),
     ("chat.py", '            data["turnId"] = run.turn_id\n', ""),
     ("chat.py", "return clone(state)  # type: ignore[no-any-return]\n        if at", "return state\n        if at"),
