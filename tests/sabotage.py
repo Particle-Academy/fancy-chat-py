@@ -38,6 +38,8 @@ TIMEOUT = 90
 
 # (file, find, replace). `find` must occur exactly once.
 MORE: list[tuple[str, str, str]] = [
+    ("chat.py", '            event_actor["label"] = label', "            pass"),
+    ("chat.py", '"actor": event_actor,', '"actor": dict(actor),'),
     ("asgi.py", "async with asyncio.timeout(seconds):", "async with asyncio.timeout(None):"),
     ("asgi.py", 'async with asyncio.timeout(limits["body_timeout_ms"] / 1000):', "async with asyncio.timeout(None):"),
     ("asgi.py", "if self._open[who] >= self", "if self._open[who] > self"),

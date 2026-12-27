@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Preserve non-empty string labels on backend agent actors in events, inherited
+  message authors, snapshots, checkpoint replay and reload. Empty/non-string
+  labels and unknown actor fields remain omitted. Labels do not affect kind/id
+  ownership or approvals; actors without labels keep the same shape.
+
 ## [0.1.0] - 2026-12-26
 
 First release.

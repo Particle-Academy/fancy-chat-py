@@ -96,6 +96,12 @@ For your own code, and asking nobody's leave: `append(thread_id, event)`, `threa
 
 ## The agent
 
+A backend event may include `actor` as `{"kind": "agent", "id": "...", "label": "..."}`.
+A non-empty string label survives events, snapshots, checkpoint replay and reload;
+messages inherit it without an explicit author. Empty/non-string labels and
+unknown backend actor fields are dropped. Request actors still come from the host
+resolver; labels are display text and never change kind/id ownership or approvals.
+
 `AgentBackend` has three methods.
 
 - `start(turn)` is an async generator of events `{"type", "data", "runId"?}`. `turn` is a

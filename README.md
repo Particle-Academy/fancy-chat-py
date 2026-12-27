@@ -91,6 +91,13 @@ newer. No dependencies.
 | **Files**: `attachment(...)` | Asked about each file and image a person attaches. Left out, attachments are refused. |
 | **Persistence**: `store` | `MemoryStore` forgets on restart. `SqliteStore(path)` keeps threads in one file that several processes can share. For anything else, implement `Store`. |
 
+Request actors come from the host's resolver. Backend events may supply an agent
+actor `{"kind": "agent", "id": "...", "label": "..."}` too. A non-empty string
+label is retained in the event and inherited by messages without an explicit
+author, including live snapshots, checkpoint replay and reload. Empty or
+non-string labels and unknown backend actor fields are dropped. Labels are
+display text only: ownership and approvals still compare kind and id.
+
 ## What it does
 
 - **Every thread is a numbered log.** Clients follow it by long-poll or server-sent events,

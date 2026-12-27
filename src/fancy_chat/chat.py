@@ -1267,7 +1267,11 @@ class Chat:
         data = dict(data)
         if error := self._check_backend_data(state, run, str(kind), data, raw):
             return error
-        event = {"type": kind, "actor": {"kind": "agent", "id": actor["id"]}, "turnId": run.turn_id, "data": data}
+        event_actor = {"kind": "agent", "id": actor["id"]}
+        label = actor.get("label")
+        if isinstance(label, str) and label != "":
+            event_actor["label"] = label
+        event = {"type": kind, "actor": event_actor, "turnId": run.turn_id, "data": data}
         return {**event, **{key: raw[key] for key in ("runId", "parentRunId", "rootRunId") if key in raw}}
 
     def _check_backend_data(
